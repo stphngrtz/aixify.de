@@ -23,3 +23,7 @@ npm run verify
 npm run build
 npm run preview
 ```
+
+## Deployment
+
+AWS infrastructure and GitHub Actions deployment are documented in [docs/deployment.md](docs/deployment.md).
