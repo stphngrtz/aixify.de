@@ -38,8 +38,7 @@ data "aws_iam_policy_document" "infra_plan" {
     sid    = "ReadSiteBucket"
     effect = "Allow"
     actions = [
-      "s3:GetBucket*",
-      "s3:GetObject",
+      "s3:Get*",
       "s3:ListBucket*",
     ]
     resources = [
@@ -106,10 +105,10 @@ data "aws_iam_policy_document" "infra_apply" {
       "s3:CreateBucket",
       "s3:DeleteBucket",
       "s3:DeleteBucketPolicy",
-      "s3:GetBucket*",
-      "s3:GetObject",
+      "s3:Get*",
       "s3:ListBucket*",
       "s3:PutBucket*",
+      "s3:PutEncryptionConfiguration",
     ]
     resources = [
       "arn:aws:s3:::${local.site_bucket_name}",
