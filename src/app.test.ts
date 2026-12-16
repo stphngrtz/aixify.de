@@ -1,12 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { renderApp } from './app';
+import { renderApp, SITE_NAME } from './app';
 
 describe('renderApp', () => {
-  it('renders aixify.de', () => {
+  it('renders the accessible wordmark and an aria-hidden scene container', () => {
     const root = document.createElement('main');
 
     renderApp(root);
 
-    expect(root.textContent).toBe('aixify.de');
+    const heading = root.querySelector('h1');
+    const scene = root.querySelector('#scene');
+
+    expect(root.classList.contains('hero')).toBe(true);
+    expect(heading?.textContent).toBe(SITE_NAME);
+    expect(scene?.getAttribute('aria-hidden')).toBe('true');
   });
 });
