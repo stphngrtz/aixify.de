@@ -23,7 +23,14 @@ Infrastructure: Terraform (`infra/aws/` as the first root module), version pinne
 2. Make the smallest coherent change; reuse existing components, tokens, and conventions.
 3. For UI changes, check desktop and mobile in the preview. For content or URL changes, check links, redirects, `SITE_URL`, and `BASE_PATH`.
 4. If behavior changes, add or update tests. If commands, configuration, infrastructure, or deployment change, update the docs.
-5. Run the relevant checks (`npm run verify`; for Terraform, fmt and validate), fix all failures, and report what changed, what was checked, and remaining risks. Commit, push, or deploy only when explicitly asked.
+5. Run the relevant checks (`npm run verify`; for Terraform, fmt and validate), fix all failures, and report what changed, what was checked, and remaining risks.
+6. Never commit, push, open a PR, or deploy automatically — do these only when explicitly asked.
+
+## Commits
+- Use Conventional Commits: `<type>(<scope>): <summary>`, e.g. `feat(legal): add Impressum page` or `fix(hero): prevent layout shift`.
+- Allowed types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `style`, `perf`, `ci`, `build`.
+- Write the summary in the imperative, lowercase, without a trailing period; keep it concise. Omit the scope when it adds no clarity.
+- Never commit secrets, credentials, or populated `.env*`/`.tfvars` files.
 
 ## Done when
 `npm run verify` passes, relevant UI was checked in the preview, and the diff contains no secrets, provider coupling, or unrelated changes. For Terraform changes, fmt and validate pass and the CI plan shows only the intended changes.
@@ -31,7 +38,7 @@ Infrastructure: Terraform (`infra/aws/` as the first root module), version pinne
 ## Boundaries
 - **Always:** use semantic, accessible HTML; give images alt text and dimensions; keep URLs stable or add redirects; configure via environment variables; keep Terraform state remote, encrypted, and locked.
 - **Ask first:** new dependencies, route or URL changes, deleting content, changes to build, workflows, IAM, or infrastructure.
-- **Never:** hand-edit `dist/`, `node_modules/`, or generated files; commit secrets, tokens, credentials, populated `.env*`/`.tfvars` files, Terraform state, or plan files; disable tests, lint, types, or hooks; deploy from PRs, feature branches, or a local machine — production deploys only via the protected workflow on `main`; apply or destroy infrastructure locally; run `terraform state rm|mv|import` or `force-unlock` without explicit approval; force-push `main`.
+- **Never:** commit, push, open a PR, or deploy without an explicit request; hand-edit `dist/`, `node_modules/`, or generated files; commit secrets, tokens, credentials, populated `.env*`/`.tfvars` files, Terraform state, or plan files; disable tests, lint, types, or hooks; deploy from PRs, feature branches, or a local machine — production deploys only via the protected workflow on `main`; apply or destroy infrastructure locally; run `terraform state rm|mv|import` or `force-unlock` without explicit approval; force-push `main`.
 
 ## Provider neutrality
 - The website and build stay provider-neutral: no cloud SDKs, provider URLs, or provider config in `src/` or `public/`.
