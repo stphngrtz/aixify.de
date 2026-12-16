@@ -78,7 +78,8 @@ export function initWordmarkScene(container: HTMLElement): WordmarkSceneHandle {
     envMapIntensity: 1.45,
     iridescence: 0.38,
     iridescenceIOR: 1.32,
-    iridescenceThicknessRange: [140, 420],
+    iridescenceThicknessMinimum: 140,
+    iridescenceThicknessMaximum: 420,
   });
 
   const edgeMaterial = new THREE.MeshStandardMaterial({
