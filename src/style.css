@@ -135,6 +135,32 @@ body {
   border: 0;
 }
 
+.legal {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.75rem;
+  z-index: 4;
+}
+
+.legal a {
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  color: rgb(244 247 255 / 48%);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.legal a:hover {
+  color: rgb(244 247 255 / 82%);
+}
+
+.legal a:focus-visible {
+  outline: 2px solid #68e6ff;
+  outline-offset: 3px;
+  border-radius: 2px;
+  color: #f4f7ff;
+}
+
 ::selection {
   background: rgb(104 230 255 / 28%);
   color: #ffffff;
