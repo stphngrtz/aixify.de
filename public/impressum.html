@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="description" content="Impressum von aixify.de" />
+    <title>Impressum – aixify.de</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: 'Space Grotesk', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+        background-color: #05070d;
+        color: #f4f7ff;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-width: 320px;
+        min-height: 100svh;
+        margin: 0;
+        place-items: center;
+        padding: 2rem 1.25rem;
+        background:
+          radial-gradient(ellipse 60% 50% at 50% 30%, rgb(68 103 255 / 14%), transparent 72%),
+          linear-gradient(145deg, #060912 0%, #04060c 55%, #050811 100%);
+      }
+
+      main {
+        width: 100%;
+        max-width: 34rem;
+      }
+
+      h1 {
+        margin: 0 0 1.5rem;
+        font-size: clamp(2rem, 6vw, 2.75rem);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 1.05;
+      }
+
+      h2 {
+        margin: 0 0 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgb(244 247 255 / 55%);
+      }
+
+      p {
+        margin: 0 0 1.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: rgb(244 247 255 / 82%);
+      }
+
+      address {
+        font-style: normal;
+      }
+
+      a {
+        color: #68e6ff;
+        text-underline-offset: 0.2em;
+      }
+
+      a:hover {
+        color: #a6f0ff;
+      }
+
+      a:focus-visible {
+        outline: 2px solid #68e6ff;
+        outline-offset: 3px;
+        border-radius: 2px;
+      }
+
+      .email {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .email:hover,
+      .email:focus-visible {
+        text-decoration: underline;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.875rem;
+        color: rgb(244 247 255 / 60%);
+        text-decoration: none;
+      }
+
+      .back:hover {
+        color: #f4f7ff;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Impressum</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        <address>
+          Stephan Goertz<br />
+          Theodor-Heuss-Str. 15<br />
+          52499 Baesweiler
+        </address>
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        E-Mail: <a class="email" href="mailto:stephan.goertz@gmail.com">stephan.goertz@gmail.com</a>
+      </p>
+
+      <a class="back" href="./">← Zurück zur Startseite</a>
+    </main>
+  </body>
+</html>

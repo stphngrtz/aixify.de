@@ -16,5 +16,13 @@ export function renderApp(root: HTMLElement): void {
   wordmark.className = 'wordmark-fallback';
   wordmark.textContent = SITE_NAME;
 
-  root.append(atmosphere, scene, wordmark);
+  const footer = document.createElement('footer');
+  footer.className = 'legal';
+
+  const legalLink = document.createElement('a');
+  legalLink.href = './impressum.html';
+  legalLink.textContent = 'Impressum';
+
+  footer.append(legalLink);
+  root.append(atmosphere, scene, wordmark, footer);
 }
