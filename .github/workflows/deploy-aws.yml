@@ -97,13 +97,18 @@ jobs:
       - name: Smoke test
         run: |
           set -euo pipefail
+          site_url="${SITE_URL%/}"
+          site_host="${site_url#https://}"
+          www_url="https://www.${site_host}/"
           for attempt in $(seq 1 12); do
-            if body="$(curl -fsS --max-time 10 "${SITE_URL}")" && grep -q "aixify.de" <<<"${body}"; then
-              echo "Smoke test passed for ${SITE_URL}"
+            if body="$(curl -fsS --max-time 10 "${site_url}")" \
+              && grep -q "${site_host}" <<<"${body}" \
+              && [ "$(curl -sS -o /dev/null --max-time 10 -w '%{http_code} %{redirect_url}' "${www_url}")" = "301 ${site_url}/" ]; then
+              echo "Smoke test passed for ${site_url} (including www redirect)"
               exit 0
             fi
             echo "Attempt ${attempt} failed; retrying in 10s..."
             sleep 10
           done
-          echo "Smoke test failed for ${SITE_URL}" >&2
+          echo "Smoke test failed for ${site_url}" >&2
           exit 1

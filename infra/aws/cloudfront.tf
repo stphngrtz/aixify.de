@@ -22,9 +22,25 @@ resource "aws_cloudfront_function" "www_redirect" {
         return request;
       }
 
+      var parts = [];
+      for (var key in request.querystring) {
+        if (!Object.prototype.hasOwnProperty.call(request.querystring, key)) {
+          continue;
+        }
+
+        var entry = request.querystring[key];
+        if (entry.multiValue) {
+          for (var i = 0; i < entry.multiValue.length; i++) {
+            parts.push(key + '=' + entry.multiValue[i].value);
+          }
+        } else {
+          parts.push(key + '=' + entry.value);
+        }
+      }
+
       var location = 'https://' + apex + request.uri;
-      if (request.querystring) {
-        location += '?' + request.querystring;
+      if (parts.length > 0) {
+        location += '?' + parts.join('&');
       }
 
       return {
